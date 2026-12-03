@@ -75,7 +75,7 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          gh release create "${GITHUB_REF_NAME}" release/* \
+          gh release create "${GITHUB_REF_NAME}" release/* --repo "${GITHUB_REPOSITORY}" \
             --title "TagFiles ${GITHUB_REF_NAME}" \
             --notes "跨平台图片属性标签工具（contains-synthetic-performer）。
 
