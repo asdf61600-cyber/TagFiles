@@ -9,9 +9,9 @@ on:
 
 jobs:
   build:
-    # 说明：GitHub 现在只剩 Apple Silicon(arm64) 的 macOS runner。
-    # 产出的 .dmg 适用于 Apple 芯片 Mac；若还需要 Intel 版，请单独说明。
-    runs-on: macos-14
+    # 用当前在用的 arm64 macOS 运行机（macos-14 镜像已于 2026-11-02 退役）。
+    # 产物适用于 Apple 芯片 Mac；如需 Intel 版可改用 macos-15-intel。
+    runs-on: macos-latest
     steps:
       - name: 拉取代码
         uses: actions/checkout@v4
