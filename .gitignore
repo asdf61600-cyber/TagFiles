@@ -1,9 +1,21 @@
-# 构建产物 / 临时文件（不进仓库）
+# Python
+__pycache__/
+*.py[cod]
+
+# 虚拟环境
+.venv/
+.venv*/
+venv/
+
+# PyInstaller 构建产物（保留源码里的 *.spec）
 build/
 dist/
-.venv-build/
-__pycache__/
-*.pyc
-*.spec
+
+# 平台产物
 *.dmg
+*.exe
+
+# 系统 / 编辑器
 .DS_Store
+.idea/
+.vscode/

@@ -1,7 +1,10 @@
-# 统一用 LF 换行，避免 macOS 上的 .sh / .command 因 CRLF 报 "bad interpreter"
+# 换行规则：macOS 上的 .sh/.command 必须是 LF，Windows 的 .bat 用 CRLF
 * text=auto eol=lf
 *.sh text eol=lf
 *.command text eol=lf
+*.bat text eol=crlf
 *.png binary
 *.icns binary
+*.ico binary
 *.dmg binary
+*.exe binary
