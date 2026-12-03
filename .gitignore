@@ -1,0 +1,9 @@
+# 构建产物 / 临时文件（不进仓库）
+build/
+dist/
+.venv-build/
+__pycache__/
+*.pyc
+*.spec
+*.dmg
+.DS_Store

@@ -1,0 +1,35 @@
+name: 构建 macOS 安装包
+
+# 在浏览器里点 “Run workflow” 即可，无需本地 Mac。
+on:
+  workflow_dispatch:
+  push:
+    tags:
+      - 'v*'
+
+jobs:
+  build:
+    # 说明：GitHub 现在只剩 Apple Silicon(arm64) 的 macOS runner。
+    # 产出的 .dmg 适用于 Apple 芯片 Mac；若还需要 Intel 版，请单独说明。
+    runs-on: macos-14
+    steps:
+      - name: 拉取代码
+        uses: actions/checkout@v4
+
+      - name: 安装带 tkinter 的 Python
+        run: |
+          brew install python@3.12 python-tk@3.12
+          echo "$(brew --prefix python@3.12)/libexec/bin" >> "$GITHUB_PATH"
+
+      - name: 构建 .app 和 .dmg
+        run: |
+          chmod +x build_macos.sh
+          ./build_macos.sh
+
+      - name: 上传 dmg 产物
+        uses: actions/upload-artifact@v4
+        with:
+          name: TagFiles-mac-dmg
+          path: TagFiles.dmg
+          if-no-files-found: error
+          retention-days: 30

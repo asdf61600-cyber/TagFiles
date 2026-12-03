@@ -1,0 +1,7 @@
+# 统一用 LF 换行，避免 macOS 上的 .sh / .command 因 CRLF 报 "bad interpreter"
+* text=auto eol=lf
+*.sh text eol=lf
+*.command text eol=lf
+*.png binary
+*.icns binary
+*.dmg binary
